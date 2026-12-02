@@ -1,0 +1,4 @@
+#!/bin/sh
+# Keep the README progress table in sync with the dayN/ folders.
+bun scripts/update-readme.ts || exit 1
+git add README.md

@@ -1,3 +1,55 @@
-# Advent of Code 2026
+# 🎄 Advent of Code 2026
 
-#aoc
+Solutions for [Advent of Code 2026](https://adventofcode.com/2026)
+
+## Progress
+
+<!-- progress:start -->
+![days solved](https://img.shields.io/badge/days%20solved-2-success?style=flat-square)
+![lines of code](https://img.shields.io/badge/lines%20of%20code-42-blue?style=flat-square)
+
+| Day | Solution | LOC | Solved |
+| --: | -------- | --: | ------ |
+| 01 | [`day1/index.ts`](./day1/index.ts) | 11 | 2026-12-01 |
+| 02 | [`day2/index.ts`](./day2/index.ts) | 31 | 2026-12-02 |
+<!-- progress:end -->
+
+## Getting started
+
+```sh
+bun install   # installs types and enables the git hooks
+```
+
+Run a day's solution (prints part 1, then part 2):
+
+```sh
+bun day1/index.ts
+```
+
+## Structure
+
+```
+dayN/
+├── index.ts   # solution for both parts
+└── input      # puzzle input
+scripts/
+└── update-readme.ts   # regenerates the progress table
+.githooks/
+└── pre-commit         # runs the script above and stages README.md
+```
+
+Adding a new day is just creating `dayN/index.ts` (+ `input`) — the next commit adds it to the table.
+
+## Git hook
+
+`bun install` runs the `prepare` script, which points git at the versioned hooks folder:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+To update the README by hand: `bun run readme`.
+
+## License
+
+[MIT](./LICENSE)
