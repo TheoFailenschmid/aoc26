@@ -28,17 +28,24 @@ export function readDayFile(day: number, file: string): string | undefined {
 export function readAnswers(day: number, file: string): (string | undefined)[] {
   const text = readDayFile(day, file);
   if (!text) return [];
-  return text.trim().split(/\r?\n/).map((l) => l.trim());
+  return text
+    .trim()
+    .split(/\r?\n/)
+    .map((l) => l.trim());
 }
 
 export async function loadSolution(day: number): Promise<Solution> {
   return import(join(ROOT, `day${day}`, "index.ts"));
 }
 
-export type Case = { name: string; input: string; answers: (string | undefined)[] };
+export type Case = {
+  name: string;
+  input: string;
+  answers: (string | undefined)[];
+};
 
 /** A line containing only `---` separates examples (and their outputs). */
-const SEPARATOR = /^---[ \t]*\r?$/m;
+const SEPARATOR = /^§§§§§§§§§§[ \t]*\r?$/m;
 
 /** Split on the separator, dropping only leading/trailing blank lines per section. */
 function sections(text: string | undefined): string[] {
@@ -49,7 +56,10 @@ function sections(text: string | undefined): string[] {
 }
 
 const toAnswers = (section: string | undefined) =>
-  (section ?? "").trim().split(/\r?\n/).map((l) => l.trim());
+  (section ?? "")
+    .trim()
+    .split(/\r?\n/)
+    .map((l) => l.trim());
 
 /**
  * Runnable cases for a day. `example` holds any number of example inputs
