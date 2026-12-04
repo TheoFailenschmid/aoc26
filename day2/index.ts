@@ -1,42 +1,31 @@
-import { readFileSync } from "fs";
-
 const order = ["r", "o", "y", "g", "b", "v"];
-let curr = "r";
+const parse = (input: string) => input.trim().split("");
 
 function stepNum(a: string, b: string): number {
-  const aI = order.findIndex((v) => v == a);
-  const bI = order.findIndex((v) => v == b);
+  const aI = order.indexOf(a);
+  const bI = order.indexOf(b);
 
-  if (aI < bI) {
-    return bI - aI;
-  }
+  if (aI < bI) return bI - aI;
 
   return order.length - aI + bI;
 }
 
-const input = readFileSync(new URL("./input", import.meta.url), "utf-8")
-  .trim()
-  .split("")
-  .map(String);
-
-let count = 0;
-
-for (let i = 0; i < input.length; i++) {
-  const next = input[i] ?? "r";
-  count += stepNum(curr, next);
-  curr = next;
+function walk(colors: string[]) {
+  let curr = "r";
+  let steps = 0;
+  for (const next of colors) {
+    steps += stepNum(curr, next);
+    curr = next;
+  }
+  return steps;
 }
 
-console.log(count);
-
-const longestOrder = ["r", ...order.slice(1).reverse()];
-const reordered = longestOrder.flatMap((c) => input.filter((v) => v == c));
-
-let longest = 0;
-curr = "r";
-for (const next of reordered) {
-  longest += stepNum(curr, next);
-  curr = next;
+export function task1(input: string) {
+  return walk(parse(input));
 }
 
-console.log(longest);
+export function task2(input: string) {
+  const colors = parse(input);
+  const longestOrder = ["r", ...order.slice(1).reverse()];
+  return walk(longestOrder.flatMap((c) => colors.filter((v) => v == c)));
+}
