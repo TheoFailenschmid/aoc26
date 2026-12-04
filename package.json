@@ -5,7 +5,12 @@
   "private": true,
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
-    "readme": "bun scripts/update-readme.ts"
+    "readme": "bun scripts/update-readme.ts",
+    "new-day": "sh scripts/new-day.sh",
+    "test": "bun test",
+    "solve": "bun scripts/run.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && bun test"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

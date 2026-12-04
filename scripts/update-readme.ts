@@ -24,7 +24,11 @@ function firstAddedDate(file: string): string {
 const days = readdirSync(ROOT, { withFileTypes: true })
   .filter((d) => d.isDirectory() && /^day\d+$/.test(d.name))
   .map((d) => ({ name: d.name, num: Number(d.name.slice(3)) }))
-  .filter((d) => existsSync(join(ROOT, d.name, "index.ts")))
+  // Only days with an actual solution (skip scaffolded, still-empty ones)
+  .filter((d) => {
+    const file = join(ROOT, d.name, "index.ts");
+    return existsSync(file) && readFileSync(file, "utf-8").trim() !== "";
+  })
   .sort((a, b) => a.num - b.num);
 
 // Non-empty, non-comment lines
