@@ -5,8 +5,8 @@ Solutions for [Advent of Code 2026](https://adventofcode.com/2026)
 ## Progress
 
 <!-- progress:start -->
-![days solved](https://img.shields.io/badge/days%20solved-8-success?style=flat-square)
-![lines of code](https://img.shields.io/badge/lines%20of%20code-526-blue?style=flat-square)
+![days solved](https://img.shields.io/badge/days%20solved-9-success?style=flat-square)
+![lines of code](https://img.shields.io/badge/lines%20of%20code-681-blue?style=flat-square)
 
 | Day | Solution | LOC | Solved |
 | --: | -------- | --: | ------ |
@@ -18,6 +18,7 @@ Solutions for [Advent of Code 2026](https://adventofcode.com/2026)
 | 06 | [`day6/index.ts`](./day6/index.ts) | 139 | 2026-12-06 |
 | 07 | [`day7/index.ts`](./day7/index.ts) | 152 | 2026-12-08 |
 | 08 | [`day8/index.ts`](./day8/index.ts) | 40 | 2026-12-08 |
+| 09 | [`day9/index.ts`](./day9/index.ts) | 155 | 2026-12-10 |
 <!-- progress:end -->
 
 ## Getting started
